@@ -11,9 +11,14 @@ if (addPlayerForm) {
     const number = Number(document.getElementById("playerNumber").value);
     const status = document.getElementById("playerStatus").value;
 
-    if (!name || !position || !number) return;
+    if (!name || !position || !number || number < 1) {
+      if (formMessage) {
+        formMessage.textContent = "Please fill all fields with a valid jersey number.";
+      }
+      return;
+    }
 
-    const currentPlayers = getPlayers();
+    const updatedPlayers = getPlayers();
     const newPlayer = {
       id: Date.now(),
       name,
@@ -23,10 +28,16 @@ if (addPlayerForm) {
       status
     };
 
-    currentPlayers.push(newPlayer);
-    savePlayers(currentPlayers);
+    updatedPlayers.push(newPlayer);
+    savePlayers(updatedPlayers);
+
+    if (typeof playersData !== "undefined") {
+      playersData = updatedPlayers;
+    }
 
     addPlayerForm.reset();
-    formMessage.textContent = `${name} added to ${sport} roster.`;
+    if (formMessage) {
+      formMessage.textContent = `${name} added to ${sport} roster.`;
+    }
   });
 }
