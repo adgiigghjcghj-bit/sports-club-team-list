@@ -1,0 +1,56 @@
+# Sports Club Team List — Project Plan & Team Roles
+
+## Project Overview
+**Sports Club Team List** is a multi-page web platform designed to organize sports club teams, manage players and rosters across different sports, and keep team information clear and easy to access.
+
+---
+
+## Team Members & Responsibilities
+
+### 1. Abdulrahman Sherif Ramadan Hegazy — JavaScript & Interactive Logic
+- **Assigned Files:** `js/data.js`, `js/app.js`, `js/add-player.js`
+- **Responsibilities:**
+  - Structuring initial club teams and player roster data (`js/data.js`).
+  - Implementing `localStorage` persistence for saving, loading, and resetting player data.
+  - Building live search, sport filtering tabs, status badges, and player deletion (`js/app.js`).
+  - Handling the Add Player form validation and submission (`js/add-player.js`).
+  - Managing GitHub repository integration and final testing across all pages.
+
+---
+
+### 2. Abdulrahman Mohamed Hassan Khamis — CSS Styling & Visual Layout
+- **Assigned Files:** `css/style.css`, `css/components.css`
+- **Responsibilities:**
+  - Designing the athletic theme, color palette, typography, header, and footer (`css/style.css`).
+  - Styling player cards, status pills (`Active`, `Reserve`, `Injured`), sport filter tabs, forms, and the roster table (`css/components.css`).
+  - Aligning the team squad banner image (`assets/team-photo.png`) consistently across pages.
+  - Ensuring full responsive layout compatibility across mobile, tablet, and desktop screens.
+
+---
+
+### 3. Abdulrahman Mustafa Mohamed Abdelmaaboud — HTML Structure & Pages
+- **Assigned Files:** `index.html`, `teams.html`, `add-player.html`, `about.html`
+- **Responsibilities:**
+  - Building the semantic HTML structure for all four pages of the platform.
+  - Setting up unified navigation bars, footers, form inputs, and table markup.
+  - Ensuring all element IDs and classes match the CSS styles and JavaScript selectors.
+
+---
+
+## Project Folder Structure
+
+```text
+sports-club-team-list/
+├── index.html
+├── teams.html
+├── add-player.html
+├── about.html
+├── css/
+│   ├── style.css
+│   └── components.css
+├── js/
+│   ├── data.js
+│   ├── app.js
+│   └── add-player.js
+└── assets/
+    └── team-photo.png
