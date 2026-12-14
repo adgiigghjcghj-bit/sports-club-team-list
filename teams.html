@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teams & Roster — Sports Club Team List</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Sports Club Team List</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="teams.html" class="active">Teams & Roster</a>
+        <a href="add-player.html">Add Player</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="team-banner-section">
+      <div class="section-head">
+        <h1>Teams & Full Roster</h1>
+        <button type="button" id="resetDataBtn" class="btn btn-secondary">Reset Sample Data</button>
+      </div>
+      <div class="team-photo-box">
+        <img src="assets/team-photo.png" alt="Sports Club Team" class="team-photo" />
+      </div>
+    </section>
+
+    <section class="roster-section">
+      <div class="section-head">
+        <div id="sportTabs" class="sport-tabs"></div>
+        <input type="text" id="tableSearchInput" class="input" placeholder="Filter by name, role, or number..." />
+      </div>
+
+      <div class="table-wrapper">
+        <table class="roster-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player Name</th>
+              <th>Sport</th>
+              <th>Position</th>
+              <th>Jersey</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="rosterTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Sports Club Team List — Abdulrahman Sherif Ramadan, Abdulrahman Mohamed Hassan, Abdulrahman Mustafa Mohamed</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

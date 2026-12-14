@@ -1,0 +1,145 @@
+let playersData = getPlayers();
+let activeSport = "All";
+
+function renderHomePage() {
+  const cardsGrid = document.getElementById("cardsGrid");
+  const sportFilter = document.getElementById("sportFilter");
+  const searchInput = document.getElementById("searchInput");
+  const badge = document.getElementById("totalPlayersBadge");
+
+  if (!cardsGrid) return;
+
+  SPORTS_LIST.forEach((sport) => {
+    const option = document.createElement("option");
+    option.value = sport;
+    option.textContent = sport === "All" ? "All Sports" : sport;
+    sportFilter.appendChild(option);
+  });
+
+  function updateCards() {
+    const query = searchInput.value.trim().toLowerCase();
+    const selectedSport = sportFilter.value;
+
+    const filtered = playersData.filter((player) => {
+      const matchesSport = selectedSport === "All" || player.sport === selectedSport;
+      const matchesQuery =
+        player.name.toLowerCase().includes(query) ||
+        player.sport.toLowerCase().includes(query) ||
+        player.position.toLowerCase().includes(query);
+      return matchesSport && matchesQuery;
+    });
+
+    badge.textContent = `${filtered.length} Players`;
+
+    if (filtered.length === 0) {
+      cardsGrid.innerHTML = `<p class="muted">No matching players found.</p>`;
+      return;
+    }
+
+    cardsGrid.innerHTML = filtered
+      .map(
+        (player) => `
+        <article class="player-card">
+          <div class="player-card-top">
+            <span class="jersey-tag">#${player.number}</span>
+            <span class="status-pill">${player.status}</span>
+          </div>
+          <h3>${player.name}</h3>
+          <p class="muted">${player.sport} • ${player.position}</p>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  searchInput.addEventListener("input", updateCards);
+  sportFilter.addEventListener("change", updateCards);
+  updateCards();
+}
+
+function renderTeamsPage() {
+  const tableBody = document.getElementById("rosterTableBody");
+  const sportTabs = document.getElementById("sportTabs");
+  const tableSearchInput = document.getElementById("tableSearchInput");
+  const resetBtn = document.getElementById("resetDataBtn");
+
+  if (!tableBody) return;
+
+  function renderTabs() {
+    sportTabs.innerHTML = SPORTS_LIST.map(
+      (sport) => `
+      <button type="button" class="tab-btn ${activeSport === sport ? "active" : ""}" data-sport="${sport}">
+        ${sport}
+      </button>
+    `
+    ).join("");
+
+    sportTabs.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeSport = btn.dataset.sport;
+        renderTabs();
+        renderTable();
+      });
+    });
+  }
+
+  function renderTable() {
+    const query = tableSearchInput.value.trim().toLowerCase();
+
+    const filtered = playersData.filter((player) => {
+      const matchesSport = activeSport === "All" || player.sport === activeSport;
+      const matchesQuery =
+        player.name.toLowerCase().includes(query) ||
+        player.position.toLowerCase().includes(query) ||
+        String(player.number).includes(query);
+      return matchesSport && matchesQuery;
+    });
+
+    if (filtered.length === 0) {
+      tableBody.innerHTML = `<tr><td colspan="7" class="muted">No players found.</td></tr>`;
+      return;
+    }
+
+    tableBody.innerHTML = filtered
+      .map(
+        (player, index) => `
+        <tr>
+          <td>${index + 1}</td>
+          <td><strong>${player.name}</strong></td>
+          <td>${player.sport}</td>
+          <td>${player.position}</td>
+          <td>#${player.number}</td>
+          <td><span class="status-pill">${player.status}</span></td>
+          <td>
+            <button type="button" class="btn btn-danger" data-id="${player.id}">Delete</button>
+          </td>
+        </tr>
+      `
+      )
+      .join("");
+
+    tableBody.querySelectorAll(".btn-danger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.dataset.id);
+        playersData = playersData.filter((p) => p.id !== id);
+        savePlayers(playersData);
+        renderTable();
+      });
+    });
+  }
+
+  tableSearchInput.addEventListener("input", renderTable);
+
+  resetBtn.addEventListener("click", () => {
+    playersData = resetPlayers();
+    activeSport = "All";
+    renderTabs();
+    renderTable();
+  });
+
+  renderTabs();
+  renderTable();
+}
+
+renderHomePage();
+renderTeamsPage();

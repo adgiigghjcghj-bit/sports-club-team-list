@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Player — Sports Club Team List</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Sports Club Team List</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="teams.html">Teams & Roster</a>
+        <a href="add-player.html" class="active">Add Player</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="form-card">
+      <h1>Add New Player</h1>
+      <p class="muted">Add a player to any sports team in the club roster.</p>
+
+      <form id="addPlayerForm" class="player-form">
+        <div class="form-group">
+          <label for="playerName">Full Name</label>
+          <input type="text" id="playerName" class="input" required placeholder="e.g. Omar Khaled" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="playerSport">Sport</label>
+            <select id="playerSport" class="select" required>
+              <option value="Football">Football</option>
+              <option value="Basketball">Basketball</option>
+              <option value="Volleyball">Volleyball</option>
+              <option value="Tennis">Tennis</option>
+              <option value="Table Tennis">Table Tennis</option>
+              <option value="Boxing">Boxing</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="playerPosition">Position / Role</label>
+            <input type="text" id="playerPosition" class="input" required placeholder="e.g. Midfielder" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="playerNumber">Jersey Number</label>
+            <input type="number" id="playerNumber" class="input" min="1" max="99" required placeholder="10" />
+          </div>
+
+          <div class="form-group">
+            <label for="playerStatus">Status</label>
+            <select id="playerStatus" class="select">
+              <option value="Active">Active</option>
+              <option value="Reserve">Reserve</option>
+              <option value="Injured">Injured</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Player</button>
+          <a href="teams.html" class="btn btn-secondary">View Roster</a>
+        </div>
+        <p id="formMessage" class="form-message"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Sports Club Team List — Abdulrahman Sherif Ramadan, Abdulrahman Mohamed Hassan, Abdulrahman Mustafa Mohamed</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/add-player.js"></script>
+</body>
+</html>

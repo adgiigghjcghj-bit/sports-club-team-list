@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports Club Team List</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Sports Club Team List</a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="teams.html">Teams & Roster</a>
+        <a href="add-player.html">Add Player</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-card">
+      <h1>Sports Club Team List</h1>
+      <p>Organize club teams, manage players across sports, and keep rosters clear and accessible.</p>
+      <div class="hero-actions">
+        <a href="teams.html" class="btn btn-primary">Browse All Teams</a>
+        <a href="add-player.html" class="btn btn-secondary">Add New Player</a>
+      </div>
+    </section>
+
+    <section class="team-banner-section">
+      <div class="section-head">
+        <h2>Club Squad Overview</h2>
+        <span id="totalPlayersBadge" class="badge">0 Players</span>
+      </div>
+      <div class="team-photo-box">
+        <img src="assets/team-photo.png" alt="Sports Club Team" class="team-photo" />
+      </div>
+    </section>
+
+    <section class="roster-section">
+      <div class="section-head">
+        <h2>Current Team Members</h2>
+        <div class="controls-row">
+          <input type="text" id="searchInput" class="input" placeholder="Search player or sport..." />
+          <select id="sportFilter" class="select">
+            <option value="All">All Sports</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="cardsGrid" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Sports Club Team List — Abdulrahman Sherif Ramadan, Abdulrahman Mohamed Hassan, Abdulrahman Mustafa Mohamed</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
