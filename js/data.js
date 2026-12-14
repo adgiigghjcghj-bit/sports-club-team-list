@@ -19,20 +19,25 @@ const INITIAL_PLAYERS = [
   { id: 6, name: "Mahmoud Hany Nabil", sport: "Boxing", position: "Welterweight", number: 21, status: "Active" }
 ];
 
-function getPlayers() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    return JSON.parse(saved);
-  }
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_PLAYERS));
-  return [...INITIAL_PLAYERS];
-}
-
 function savePlayers(players) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
 }
 
 function resetPlayers() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_PLAYERS));
+  savePlayers(INITIAL_PLAYERS);
   return [...INITIAL_PLAYERS];
+}
+
+function getPlayers() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (!saved) {
+    return resetPlayers();
+  }
+
+  try {
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : resetPlayers();
+  } catch {
+    return resetPlayers();
+  }
 }
