@@ -9,47 +9,14 @@
 :root {
   --bg: #f1f5f9;
   --surface: #ffffff;
-  --surface-soft: #f8fafc;
-  --surface-tint: #eef2f6;
-
   --navy-dark: #0b132b;
   --navy-mid: #1c2541;
   --text: #0f172a;
-  --text-secondary: #334155;
-  --muted: #64748b;
-
   --primary: #059669;
-  --primary-hover: #047857;
-  --primary-soft: #ecfdf5;
-  --primary-border: #a7f3d0;
-
   --accent: #f97316;
-  --accent-soft: #fff7ed;
-  --accent-border: #fed7aa;
-
-  --success-bg: #dcfce7;
-  --success-text: #15803d;
-  --success-border: #86efac;
-
-  --warning-bg: #fef3c7;
-  --warning-text: #b45309;
-  --warning-border: #fcd34d;
-
-  --danger-bg: #fee2e2;
-  --danger-text: #b91c1c;
-  --danger-border: #fca5a5;
-
   --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
-
-  --shadow-xs: 0 1px 3px rgba(11, 19, 43, 0.06);
-  --shadow-sm: 0 4px 14px rgba(11, 19, 43, 0.07);
-  --shadow-md: 0 12px 28px rgba(11, 19, 43, 0.12);
+  --radius: 12px;
+  --shadow: 0 4px 14px rgba(11, 19, 43, 0.07);
 }
 
 html {
@@ -58,7 +25,7 @@ html {
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg);
   background-image:
     radial-gradient(circle at 100% 0%, rgba(5, 150, 105, 0.08), transparent 40%),
@@ -75,25 +42,25 @@ body {
   width: 100%;
   max-width: 1140px;
   margin: 0 auto;
-  padding: 0 clamp(14px, 3vw, 24px);
+  padding: 0 20px;
 }
 
 .main-content {
   flex: 1;
-  padding: clamp(18px, 3vw, 32px) 0 clamp(32px, 5vw, 52px);
+  padding: 24px 0 40px;
   display: flex;
   flex-direction: column;
-  gap: clamp(16px, 2.5vw, 24px);
+  gap: 20px;
 }
 
-/* Sporty Dark Header */
+/* Header */
 .site-header {
   background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
   border-bottom: 3px solid var(--primary);
   position: sticky;
   top: 0;
   z-index: 30;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow);
 }
 
 .header-inner {
@@ -108,7 +75,7 @@ body {
 
 .brand {
   font-weight: 900;
-  font-size: clamp(1rem, 2vw, 1.18rem);
+  font-size: 1.1rem;
   color: #ffffff;
   text-decoration: none;
   text-transform: uppercase;
@@ -138,10 +105,10 @@ body {
 .nav-links a {
   text-decoration: none;
   color: #cbd5e1;
-  font-size: clamp(0.82rem, 1.5vw, 0.9rem);
+  font-size: 0.88rem;
   font-weight: 700;
   padding: 7px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
   transition: background-color 0.18s ease, color 0.18s ease;
   white-space: nowrap;
 }
@@ -154,10 +121,9 @@ body {
 .nav-links a.active {
   background-color: var(--primary);
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
 }
 
-/* Main Sections */
+/* Sections */
 .hero-card,
 .team-banner-section,
 .roster-section,
@@ -165,9 +131,9 @@ body {
 .about-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: clamp(16px, 3vw, 26px);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
 }
 
 .hero-card {
@@ -185,57 +151,40 @@ body {
   right: -50px;
   width: 210px;
   height: 210px;
-  border-radius: var(--radius-pill);
+  border-radius: 50%;
   background: radial-gradient(circle, rgba(16, 185, 129, 0.25), transparent 70%);
   pointer-events: none;
 }
 
-/* Team Banner Image Alignment */
+/* Team Banner */
 .team-photo-box {
   width: 100%;
   margin-top: 12px;
-  border-radius: var(--radius-md);
+  border-radius: 10px;
   overflow: hidden;
   border: 2px solid var(--navy-mid);
   background-color: var(--navy-dark);
-  box-shadow: var(--shadow-xs);
 }
 
 .team-photo {
   display: block;
   width: 100%;
-  height: clamp(190px, 34vw, 360px);
+  height: 300px;
   object-fit: cover;
   object-position: center 25%;
 }
 
-/* Dark Sporty Footer */
+/* Footer */
 .site-footer {
   background-color: var(--navy-dark);
   border-top: 3px solid var(--primary);
   padding: 18px 0;
   color: #94a3b8;
-  font-size: clamp(0.8rem, 1.5vw, 0.88rem);
+  font-size: 0.85rem;
   text-align: center;
 }
 
-/* Tablet Breakpoint (<= 1024px) */
-@media (max-width: 1024px) {
-  .container {
-    max-width: 960px;
-  }
-
-  .hero-card,
-  .team-banner-section,
-  .roster-section,
-  .form-card,
-  .about-card {
-    padding: 20px;
-    border-radius: var(--radius-md);
-  }
-}
-
-/* Small Tablet & Large Phone Breakpoint (<= 768px) */
+/* Responsive */
 @media (max-width: 768px) {
   .header-inner {
     flex-direction: column;
@@ -244,29 +193,19 @@ body {
     padding: 10px 0;
   }
 
-  .nav-links {
-    width: 100%;
-    gap: 6px;
+  .container {
+    padding: 0 14px;
   }
 
-  .nav-links a {
-    padding: 6px 10px;
-    font-size: 0.84rem;
-  }
-}
-
-/* Small Phone Breakpoint (<= 480px) */
-@media (max-width: 480px) {
   .hero-card,
   .team-banner-section,
   .roster-section,
   .form-card,
   .about-card {
-    padding: 14px;
-    border-radius: var(--radius-sm);
+    padding: 16px;
   }
 
   .team-photo {
-    height: 185px;
+    height: 200px;
   }
 }
