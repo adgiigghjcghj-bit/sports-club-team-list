@@ -54,6 +54,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -64,24 +65,25 @@ body {
     radial-gradient(circle at 0% 100%, rgba(249, 115, 22, 0.06), transparent 40%);
   color: var(--text);
   line-height: 1.6;
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 
 .container {
   width: 100%;
   max-width: 1140px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 clamp(14px, 3vw, 24px);
 }
 
 .main-content {
   flex: 1;
-  padding: 28px 0 52px;
+  padding: clamp(18px, 3vw, 32px) 0 clamp(32px, 5vw, 52px);
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: clamp(16px, 2.5vw, 24px);
 }
 
 /* Sporty Dark Header */
@@ -95,16 +97,18 @@ body {
 }
 
 .header-inner {
-  min-height: 70px;
+  min-height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 8px 0;
 }
 
 .brand {
   font-weight: 900;
-  font-size: 1.18rem;
+  font-size: clamp(1rem, 2vw, 1.18rem);
   color: #ffffff;
   text-decoration: none;
   text-transform: uppercase;
@@ -116,8 +120,9 @@ body {
 
 .brand::before {
   content: "";
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
   border-radius: 3px;
   transform: rotate(45deg);
   background: linear-gradient(135deg, #10b981, var(--accent));
@@ -132,5 +137,136 @@ body {
 
 .nav-links a {
   text-decoration: none;
+  color: #cbd5e1;
+  font-size: clamp(0.82rem, 1.5vw, 0.9rem);
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
   color: #ffffff;
+}
+
+.nav-links a.active {
+  background-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+}
+
+/* Main Sections */
+.hero-card,
+.team-banner-section,
+.roster-section,
+.form-card,
+.about-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px, 3vw, 26px);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 65%, #064e3b 100%);
+  color: #ffffff;
+  border: none;
+}
+
+.hero-card::after {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 210px;
+  height: 210px;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.25), transparent 70%);
+  pointer-events: none;
+}
+
+/* Team Banner Image Alignment */
+.team-photo-box {
+  width: 100%;
+  margin-top: 12px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--navy-mid);
+  background-color: var(--navy-dark);
+  box-shadow: var(--shadow-xs);
+}
+
+.team-photo {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 34vw, 360px);
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+/* Dark Sporty Footer */
+.site-footer {
+  background-color: var(--navy-dark);
+  border-top: 3px solid var(--primary);
+  padding: 18px 0;
+  color: #94a3b8;
+  font-size: clamp(0.8rem, 1.5vw, 0.88rem);
+  text-align: center;
+}
+
+/* Tablet Breakpoint (<= 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    max-width: 960px;
+  }
+
+  .hero-card,
+  .team-banner-section,
+  .roster-section,
+  .form-card,
+  .about-card {
+    padding: 20px;
+    border-radius: var(--radius-md);
+  }
+}
+
+/* Small Tablet & Large Phone Breakpoint (<= 768px) */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .nav-links a {
+    padding: 6px 10px;
+    font-size: 0.84rem;
+  }
+}
+
+/* Small Phone Breakpoint (<= 480px) */
+@media (max-width: 480px) {
+  .hero-card,
+  .team-banner-section,
+  .roster-section,
+  .form-card,
+  .about-card {
+    padding: 14px;
+    border-radius: var(--radius-sm);
+  }
+
+  .team-photo {
+    height: 185px;
+  }
 }
